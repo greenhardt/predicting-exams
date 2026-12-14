@@ -60,10 +60,6 @@ See [examples/sample-calc-final](examples/sample-calc-final) for what you get: a
 - The skill only uses the files you upload in your own chat, and it sends nothing anywhere.
 - Read `SKILL.md` and `build_pdf.py` before you install. That's good practice for any skill.
 
-## Integrity
-
-This skill is for studying. Don't use it on a live, take-home or graded exam.
-
 ## License
 
 MIT
