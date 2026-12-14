@@ -15,11 +15,28 @@ Use this skill when you have past exams, practice tests or slides for a class an
 
 ## Install
 
-**Claude.ai / Claude app:** download the `predicting-exams` folder as a ZIP, then go to **Settings > Capabilities > Skills** and upload it.
+### Easiest: paste this into Claude
 
-**Claude Code:** copy the `predicting-exams` folder into `~/.claude/skills/`.
+Copy this prompt into a new Claude chat (Claude.ai, the Claude app, or Claude Code):
 
-Then just ask, for example: *"Make me a practice final for my calculus class"* and upload your materials.
+```
+Install the "predicting-exams" skill for me from
+https://github.com/greenhardt/predicting-exams
+Read predicting-exams/SKILL.md there, show me what it does, and save it
+as one of my skills exactly as written. In Claude Code, put the folder in
+~/.claude/skills/predicting-exams/.
+```
+
+Claude reads the file first, so you can see what you're installing. In the Claude app you may need to press **Save** on the skill card it shows you.
+
+### Manual install
+
+- **Claude.ai / Claude app:** download the `predicting-exams` folder as a ZIP, then go to **Settings > Capabilities > Skills** and upload it.
+- **Claude Code:** copy the `predicting-exams` folder into `~/.claude/skills/`.
+
+### Use it
+
+Ask, for example: *"Make me a practice final for my calculus class,"* and upload your materials.
 
 ## Privacy and safety
 
