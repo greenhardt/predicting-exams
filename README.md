@@ -31,7 +31,7 @@ Claude reads the file first, so you can see what you're installing. In the Claud
 
 ### Manual install
 
-- **Claude.ai / Claude app:** download the `predicting-exams` folder as a ZIP, then go to **Settings > Capabilities > Skills** and upload it.
+- **Claude.ai / Claude app:** download `predicting-exams.zip` from the [latest release](https://github.com/greenhardt/predicting-exams/releases/latest), then go to **Settings > Capabilities > Skills** and upload it.
 - **Claude Code:** copy the `predicting-exams` folder into `~/.claude/skills/`.
 
 ### Use it

@@ -1,11 +1,11 @@
 ---
 name: predicting-exams
-description: Builds a predicted practice exam for a specific college course from the student's own materials (past exams, professor practice tests, slides), then runs and grades it strictly. Use when a student wants a practice test, mock exam, or exam prediction for a class, and has course materials to upload.
+description: Builds a predicted practice exam for a specific college course from the student's own materials (past exams, professor practice tests, slides), then grades it strictly and reports what the practice exam didn't test. Use when a student wants a practice test, mock exam, or exam prediction for a class, and has course materials to upload.
 ---
 
 # Predicting exams
 
-Build the practice exam the professor is most likely to give, from the student's own course materials. Then run it, grade it strictly, and drill the misses.
+Build the practice exam the professor is most likely to give, from the student's own course materials. Then let the student take it, grade it strictly, report what it didn't test, and drill the misses.
 
 Core rule: **never build an exam from general knowledge alone.** Every question must trace back to an uploaded course material. If the student has uploaded nothing, ask for materials (step 1) and stop until they arrive.
 
