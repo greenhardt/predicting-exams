@@ -34,9 +34,15 @@ Claude reads the file first, so you can see what you're installing. In the Claud
 - **Claude.ai / Claude app:** download [predicting-exams.zip](https://github.com/greenhardt/predicting-exams/raw/main/predicting-exams.zip), then go to **Settings > Capabilities > Skills** and upload it.
 - **Claude Code:** copy the `predicting-exams` folder into `~/.claude/skills/`.
 
-### Use it
+## How to use it
 
-Ask, for example: *"Make me a practice final for my calculus class,"* and upload your materials.
+1. **Start the skill first.** In a new chat, type `/predicting-exams`, or just say *"Use the predicting-exams skill to make me a practice exam for my calculus final."*
+2. **Answer its questions.** It asks about your course, the exam, and how consistent the real exam's format is, and tells you which files to upload. Type "defaults" for any you're unsure about.
+3. **Upload your materials.** Real past exams help most, then professor practice exams, then slides and notes. Label which files are real past exams.
+4. **Take the exam.** You get `exam.pdf` (or the exam on-screen). The answer key stays hidden.
+5. **Send your answers.** It grades you, explains each mistake, and tells you what the exam didn't test and what to revise next.
+
+Already have your files ready? You can upload them with your first message, and it will skip straight to the questions it still needs.
 
 ## What's in the repo
 
