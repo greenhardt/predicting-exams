@@ -167,5 +167,3 @@ The student takes the whole exam first. Grade only after they submit their answe
 7. **Space the retest:** suggest re-testing missed and untested topics in 2–3 days rather than right away. A new practice exam should rotate in the slot alternatives from the report.
 8. **Calibrate:** if an unused real past exam exists, recommend taking it as a mock before trusting practice scores.
 9. End every test with a 30-second check: does each bubbled answer match the last line of work?
-
-
