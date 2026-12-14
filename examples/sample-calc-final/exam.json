@@ -1,0 +1,70 @@
+{
+  "title": "Practice Final (sample)",
+  "course": "Calculus II, a made-up example course",
+  "time_minutes": 50,
+  "instructions": [
+    "No calculators. No notes.",
+    "Circle one answer for each question.",
+    "Before you hand it in, check that each circled answer matches the last line of your work."
+  ],
+  "questions": [
+    {
+      "number": 1, "points": 6,
+      "text": "Find the sum of the series.",
+      "math": "\\sum_{n=1}^{\\infty} 3\\left(-\\dfrac{2}{5}\\right)^n",
+      "choices": ["$-\\dfrac{6}{7}$", "$\\dfrac{15}{7}$", "$-\\dfrac{2}{7}$", "The series diverges."],
+      "answer": "A",
+      "solution": "Geometric with first term a = 3(-2/5) = -6/5 and ratio r = -2/5. |r| < 1, so the sum is a / (1 - r) = (-6/5) / (7/5) = -6/7. Choice B comes from using r = 2/5 and starting at n = 0; choice C forgets the factor of 3.",
+      "mark_scheme": "Multiple choice: all or nothing.",
+      "source": "Slot 1 on both past finals (geometric sum). Negative ratio is the twist.",
+      "twist": "Negative ratio; past finals used a positive one."
+    },
+    {
+      "number": 2, "points": 6,
+      "text": "Evaluate the integral, or say that it diverges.",
+      "math": "\\int_{0}^{3} \\dfrac{1}{(x-1)^{2/3}}\\,dx",
+      "choices": ["$3\\sqrt[3]{2}$", "$3\\sqrt[3]{2} + 3$", "$3\\sqrt[3]{2} - 3$", "The integral diverges."],
+      "answer": "B",
+      "solution": "The integrand blows up at x = 1, inside the interval, so split it at 1. An antiderivative is 3(x - 1)^(1/3). Both pieces converge: [0 - (-3)] + [3(2)^(1/3) - 0] = 3 + 3(2)^(1/3). Choice A ignores the left piece; choice D assumes any interior asymptote diverges.",
+      "mark_scheme": "Multiple choice: all or nothing.",
+      "source": "Improper-integral slot on every past final.",
+      "twist": "Bad point inside the interval instead of at an endpoint."
+    },
+    {
+      "number": 3, "points": 6,
+      "text": "Find the radius of convergence of the power series.",
+      "math": "\\sum_{n=1}^{\\infty} \\dfrac{x^n}{n\\,4^n}",
+      "choices": ["$\\dfrac{1}{4}$", "$4$", "$1$", "$\\infty$"],
+      "answer": "B",
+      "solution": "Ratio test: |a(n+1)/a(n)| = |x| n / (4(n+1)), which tends to |x|/4. That is less than 1 when |x| < 4, so R = 4. Choice A flips the ratio.",
+      "mark_scheme": "Multiple choice: all or nothing.",
+      "source": "Power-series slot on both past finals."
+    },
+    {
+      "number": 4, "points": 6,
+      "text": "The graph of f is shown. Let F(x) be the integral of f(t) from 0 to x. Find F(4).",
+      "image": "graphs/q4_f.png",
+      "choices": ["1", "3", "2", "-1"],
+      "answer": "A",
+      "solution": "F(4) is the signed area from 0 to 4: the triangle above the axis has area 2, and the triangle below has area 1, so F(4) = 2 - 1 = 1. Choice B adds the areas instead of subtracting.",
+      "mark_scheme": "Multiple choice: all or nothing.",
+      "source": "Accumulation-function slot on both past finals.",
+      "twist": "Part of the region is below the axis."
+    },
+    {
+      "number": 5, "points": 6,
+      "text": "Which statement about the series is true?",
+      "math": "\\sum_{n=1}^{\\infty} \\dfrac{1}{n^2 - n + 1}",
+      "choices": [
+        "It converges by limit comparison with the sum of 1/n^2.",
+        "It diverges by limit comparison with the sum of 1/n.",
+        "The divergence test shows that it converges.",
+        "It is a p-series with p = 2, so it converges."
+      ],
+      "answer": "A",
+      "solution": "The ratio of 1/(n^2 - n + 1) to 1/n^2 tends to 1, a positive finite limit, and the sum of 1/n^2 converges, so the series converges. C misuses the divergence test, which can never show convergence. D is wrong because the series is not exactly a p-series.",
+      "mark_scheme": "Multiple choice: all or nothing.",
+      "source": "Rotating convergence-test slot (past finals used telescoping and limit comparison here)."
+    }
+  ]
+}

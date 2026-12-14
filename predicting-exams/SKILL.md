@@ -136,7 +136,17 @@ Then **solve each kept question yourself** and confirm the effort matches the pr
 
 ## 9. Deliver
 
-Give the exam with points and instructions in the professor's format, with graphs attached as images. **Never show the key or the "not tested" list** until the student submits. Build each new practice exam fresh from the materials and profile, not from earlier practice exams, so the set doesn't narrow.
+Give the exam with points and instructions in the professor's format, with graphs attached as images. **Never show the key or the "not tested" list** until the student submits.
+
+**PDF delivery** (the default when the student wants to print or take it on paper):
+1. Write the exam and key as one JSON file in the format of [assets/exam-template.json](assets/exam-template.json). Save graphs as PNGs and point to them with `"image"`.
+2. Run `python scripts/build_pdf.py exam.json` (needs `reportlab` and `matplotlib`; install them if missing). It writes `exam.pdf` and a separate `key.pdf`, works offline and makes no network calls.
+3. Open the PDF pages as images and check that every question, formula and graph renders correctly before delivering.
+4. Give the student `exam.pdf` only. Keep `key.pdf` until they submit.
+
+If the script can't run, deliver the exam on-screen and say so.
+
+Build each new practice exam fresh from the materials and profile, not from earlier practice exams, so the set doesn't narrow.
 
 ## 10. Take, grade, then report what wasn't tested
 
@@ -146,7 +156,7 @@ The student takes the whole exam first. Grade only after they submit their answe
 2. **Grade strictly against the mark scheme** written in step 6. No partial credit the professor wouldn't give.
 3. Report the score by topic and by format, and say which twists appeared.
 4. **Mistake analysis:** for each miss, name the error type (concept, method, setup, arithmetic, misread, or copying the wrong answer onto the sheet).
-5. **"What this exam didn't test" report.** Right after the score, give the student the hidden list from step 5, in plain words, under a clear heading:
+5. **"What this exam didn't test" report.** Right after the score, give the student the hidden list from step 5, in plain words, under a clear heading. Follow the layout in [assets/report-template.md](assets/report-template.md):
    - **Other versions of these slots:** "Q7 tested telescoping, but this slot has also been a geometric sum and limit comparison. Revise those too."
    - **Material not on this exam:** listed by how likely it is to appear, with the slide or past-exam source.
    - **Edge cases to know:** the ones left off this exam (for example, "radius of convergence can be 0 or ∞").

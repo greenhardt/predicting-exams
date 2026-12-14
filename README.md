@@ -38,11 +38,27 @@ Claude reads the file first, so you can see what you're installing. In the Claud
 
 Ask, for example: *"Make me a practice final for my calculus class,"* and upload your materials.
 
+## What's in the repo
+
+```
+predicting-exams/              the skill (this folder is what you install)
+  SKILL.md                     the instructions Claude follows
+  scripts/build_pdf.py         turns the exam into exam.pdf and a separate key.pdf
+  assets/exam-template.json    the exam format the PDF builder reads
+  assets/report-template.md    the layout of the results and "didn't test" report
+examples/sample-calc-final/    a finished sample for a made-up calculus class:
+                               exam.pdf, key.pdf, report.md
+predicting-exams.zip           the skill folder, zipped for upload
+```
+
+See [examples/sample-calc-final](examples/sample-calc-final) for what you get: a [practice exam](examples/sample-calc-final/exam.pdf), its [answer key](examples/sample-calc-final/key.pdf), and the [report](examples/sample-calc-final/report.md) you get after taking it.
+
 ## Privacy and safety
 
-- The skill is instructions only: a single `SKILL.md`. It has no scripts, no web links and no network calls.
-- It only uses the files you upload in your own chat, and it sends nothing anywhere.
-- Read `predicting-exams/SKILL.md` before you install it. That's good practice for any skill.
+- The skill is instructions plus one short PDF script. Neither has web links or network calls.
+- `build_pdf.py` only reads the exam file and its graphs, and only writes the two PDFs. It's about 200 lines, so you can read all of it.
+- The skill only uses the files you upload in your own chat, and it sends nothing anywhere.
+- Read `SKILL.md` and `build_pdf.py` before you install. That's good practice for any skill.
 
 ## Integrity
 

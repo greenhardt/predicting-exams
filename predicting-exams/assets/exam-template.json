@@ -1,0 +1,37 @@
+{
+  "title": "Practice Midterm 2",
+  "course": "Course name",
+  "time_minutes": 75,
+  "instructions": [
+    "Copy the professor's real instructions here.",
+    "Before you hand it in, check that each answer matches the last line of your work."
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "points": 5,
+      "text": "Question text. Plain Unicode math is fine (√, ∞, ≤, π).",
+      "math": "\\int_{0}^{1} x^2\\,dx",
+      "image": "graphs/q1.png",
+      "choices": ["Plain text choice", "$\\dfrac{1}{3}$", {"image": "graphs/q1_c.png"}, "None of these"],
+      "space_lines": 0,
+      "answer": "B",
+      "solution": "Full worked solution, including why each wrong choice is tempting.",
+      "solution_math": "\\left[\\dfrac{x^3}{3}\\right]_0^1 = \\dfrac{1}{3}",
+      "mark_scheme": "Points per step, or 'all or nothing' for multiple choice.",
+      "source": "Where this comes from: slide 14, or Fall 2025 Exam 2 #3.",
+      "twist": "Leave out if this question has no twist.",
+      "page_break_after": false
+    },
+    {
+      "number": 2,
+      "points": 10,
+      "text": "A written-answer question: leave out \"choices\" and set \"space_lines\" for working space.",
+      "space_lines": 12,
+      "answer": "Short final answer.",
+      "solution": "Worked solution.",
+      "mark_scheme": "4 pts setup, 4 pts method, 2 pts final answer.",
+      "source": "Practice set #6"
+    }
+  ]
+}
