@@ -158,6 +158,4 @@ The student takes the whole exam first. Grade only after they submit their answe
 8. **Calibrate:** if an unused real past exam exists, recommend taking it as a mock before trusting practice scores.
 9. End every test with a 30-second check: does each bubbled answer match the last line of work?
 
-## Integrity
 
-This skill is for studying. Do not use it to answer a live, take-home or graded exam.
