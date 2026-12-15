@@ -37,10 +37,10 @@ Claude reads the file first, so you can see what you're installing. In the Claud
 ## How to use it
 
 1. **Start the skill first.** In a new chat, type `/predicting-exams`, or just say *"Use the predicting-exams skill to make me a practice exam for my calculus final."*
-2. **Answer its questions.** It asks about your course, the exam, and how consistent the real exam's format is, and tells you which files to upload. Type "defaults" for any you're unsure about.
+2. **Answer its questions.** It won't build anything until you do. It asks about your course, the exam, and how consistent the real exam's format is, and tells you which files to upload. Type "defaults" for any you're unsure about.
 3. **Upload your materials.** Real past exams help most, then professor practice exams, then slides and notes. Label which files are real past exams.
 4. **Take the exam.** You get `exam.pdf` (or the exam on-screen). The answer key stays hidden.
-5. **Send your answers.** It grades you, explains each mistake, and tells you what the exam didn't test and what to revise next.
+5. **Send your answers.** It asks for them when you finish. It grades you, explains each mistake, tells you what the exam didn't test, and offers extra practice questions on everything you got wrong.
 
 Already have your files ready? You can upload them with your first message, and it will skip straight to the questions it still needs.
 

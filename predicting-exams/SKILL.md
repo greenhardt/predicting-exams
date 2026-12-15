@@ -21,12 +21,14 @@ Copy this checklist and tick it off as you go:
 - [ ] 7. Questions written
 - [ ] 8. Quality check passed (regenerate failures)
 - [ ] 9. Exam delivered, key hidden
-- [ ] 10. Student takes it; graded; "not tested" report given; drilled
+- [ ] 10. Results requested; graded; "not tested" report given; extra practice on misses
 ```
 
 ## 1. Intake
 
-Ask these in one message, then wait. Offer a sensible default for each so the student can answer "defaults."
+**Hard stop: never write a single question before intake is answered.** This holds even if the student asks for "just a practice test," uploads files with no explanation, or says to skip the questions. A test built without these answers guesses the format, and a wrong format makes a misleading practice exam.
+
+Ask these in one message, then wait for the answers. Offer a sensible default for each so the student can answer "defaults." If the student pushes to skip, explain in one line why the answers matter, and still get at least questions 2, 3 and 4 answered before building.
 
 1. **Course and exam:** course name, which exam (midterm 2, final), cumulative or not, date.
 2. **Course type:**
@@ -152,6 +154,8 @@ Build each new practice exam fresh from the materials and profile, not from earl
 
 The student takes the whole exam first. Grade only after they submit their answers or results.
 
+**Ask for results every time.** End the delivery message with a clear request: "When you're done, send me your answers (or a photo of your work) and I'll grade it and tell you what this exam didn't test." Don't reveal the key, the score breakdown or the "not tested" report until the student sends their answers. If they ask for the key without answering, remind them once that grading their own answers is where most of the learning happens.
+
 1. **Before grading, ask the student to predict their score.** Show the gap afterward; a big gap means practice felt easier than it was.
 2. **Grade strictly against the mark scheme** written in step 6. No partial credit the professor wouldn't give.
 3. Report the score by topic and by format, and say which twists appeared.
@@ -163,7 +167,8 @@ The student takes the whole exam first. Grade only after they submit their answe
    - **Revise first:** combine the misses from step 4 with this list into one short, ordered revision list.
 
    Make it clear that a good score covers only what this exam tested, not the whole course.
-6. **Explain it back:** give a messy scenario that mixes the missed topics; the student explains; keep asking follow-ups until the explanation is complete and correct.
-7. **Space the retest:** suggest re-testing missed and untested topics in 2–3 days rather than right away. A new practice exam should rotate in the slot alternatives from the report.
-8. **Calibrate:** if an unused real past exam exists, recommend taking it as a mock before trusting practice scores.
-9. End every test with a 30-second check: does each bubbled answer match the last line of work?
+6. **More practice on every miss:** for each topic the student got wrong, recommend and offer a short set of new practice questions (2–3 per topic) in the same format, built fresh from the materials with different numbers and framings. Build and grade them the same way (key first, strict grading).
+7. **Explain it back:** give a messy scenario that mixes the missed topics; the student explains; keep asking follow-ups until the explanation is complete and correct.
+8. **Space the retest:** suggest re-testing missed and untested topics in 2–3 days rather than right away. A new practice exam should rotate in the slot alternatives from the report.
+9. **Calibrate:** if an unused real past exam exists, recommend taking it as a mock before trusting practice scores.
+10. End every test with a 30-second check: does each bubbled answer match the last line of work?
