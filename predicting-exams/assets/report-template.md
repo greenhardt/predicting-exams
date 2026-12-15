@@ -1,35 +1,27 @@
-# Your results: [exam name]
+# Results: [exam name]
 
-**Score:** [X] / [total] ([%]). You predicted [Y]. [One line on the gap.]
-
-## By topic and format
-| Topic | Format | Points | Score |
+## Your score by question
+| Q | Topic | Points | Result |
 |---|---|---|---|
-| [topic] | [multiple choice / written / ...] | [pts] | [earned] |
+| 1 | [topic] | [earned] / [possible] | ✓ |
+| 2 | [topic] | [earned] / [possible] | ✗ |
+| 3 | [topic] | [earned] / [possible] | partial |
 
-**Twists on this exam:** Q[n] ([what changed]), Q[n] ([what changed]).
+**Final score: [X] / [total] ([%])**, as it would count on the real exam. You predicted [Y]. [One line on the gap.]
 
-## Your mistakes
-| Question | What went wrong | Type |
-|---|---|---|
-| Q[n] | [one line] | [concept / method / setup / arithmetic / misread / copied wrong answer] |
+## What this practice exam didn't test
 
-## What this exam didn't test
+Your score covers only what was on this exam, not the whole course. These were left out:
 
-This score covers only what was on this exam, not the whole course. Revise these too.
-
-**Other versions of these slots**
-- Q[n] tested [version used]. On past exams this slot has also been [version], [version]. Revise those.
+**Other versions of these questions**
+- Q[n] tested [version used]. On past exams this question has also been [version] and [version].
 
 **Material not on this exam** (most likely first)
 - [topic]: [why it's likely] (source: [slide / past exam #])
 
 **Edge cases to know**
-- [case left off this exam, for example "radius of convergence can be 0 or ∞"]
+- [case left off this exam]
 
-## Revise first
-1. [your misses, most points first]
-2. [most likely untested material]
-3. [edge cases]
+---
 
-Retest these in 2–3 days, not right away. Next practice exam: rotate in the slot versions above.
+Want to go through your mistakes one by one? We'll start with **Question [n]**.

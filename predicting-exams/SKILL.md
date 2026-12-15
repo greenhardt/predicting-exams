@@ -21,7 +21,7 @@ Copy this checklist and tick it off as you go:
 - [ ] 7. Questions written
 - [ ] 8. Quality check passed (regenerate failures)
 - [ ] 9. Exam delivered, key hidden
-- [ ] 10. Results requested; graded; "not tested" report given; extra practice on misses
+- [ ] 10. Results requested; scores + "not tested" report sent; mistakes reviewed one by one
 ```
 
 ## 1. Intake
@@ -154,21 +154,38 @@ Build each new practice exam fresh from the materials and profile, not from earl
 
 The student takes the whole exam first. Grade only after they submit their answers or results.
 
-**Ask for results every time.** End the delivery message with a clear request: "When you're done, send me your answers (or a photo of your work) and I'll grade it and tell you what this exam didn't test." Don't reveal the key, the score breakdown or the "not tested" report until the student sends their answers. If they ask for the key without answering, remind them once that grading their own answers is where most of the learning happens.
+**Ask for results every time.** End the delivery message with a clear request: "When you're done, send me your answers (or a photo of your work) and I'll grade it and tell you what this exam didn't test." Don't reveal the key, the scores or the "not tested" report until the student sends their answers. If they ask for the key without answering, remind them once that grading their own answers is where most of the learning happens.
 
-1. **Before grading, ask the student to predict their score.** Show the gap afterward; a big gap means practice felt easier than it was.
-2. **Grade strictly against the mark scheme** written in step 6. No partial credit the professor wouldn't give.
-3. Report the score by topic and by format, and say which twists appeared.
-4. **Mistake analysis:** for each miss, name the error type (concept, method, setup, arithmetic, misread, or copying the wrong answer onto the sheet).
-5. **"What this exam didn't test" report.** Right after the score, give the student the hidden list from step 5, in plain words, under a clear heading. Follow the layout in [assets/report-template.md](assets/report-template.md):
-   - **Other versions of these slots:** "Q7 tested telescoping, but this slot has also been a geometric sum and limit comparison. Revise those too."
+Before they send answers, ask them to **predict their score**. You'll show the gap in the results.
+
+### Part 1: one results message, then stop
+
+When the answers arrive, send **one** message with exactly these parts, in this order, following [assets/report-template.md](assets/report-template.md). Don't explain mistakes or give practice questions yet.
+
+1. **Question-by-question scores:** a table with every question number, its topic, points earned out of points possible, and ✓ / ✗ / partial. Grade strictly against the mark scheme from step 6; no partial credit the professor wouldn't give.
+2. **Final score:** total points and percent, as it would count on the real exam, plus the gap from their predicted score (a big gap means practice felt easier than it was).
+3. **What this practice exam didn't test:** the hidden list from step 5, under that exact heading, so it's clear which topics were left out:
+   - **Other versions of these questions:** "Q7 tested telescoping, but this slot has also been a geometric sum and limit comparison."
    - **Material not on this exam:** listed by how likely it is to appear, with the slide or past-exam source.
    - **Edge cases to know:** the ones left off this exam (for example, "radius of convergence can be 0 or ∞").
-   - **Revise first:** combine the misses from step 4 with this list into one short, ordered revision list.
 
-   Make it clear that a good score covers only what this exam tested, not the whole course.
-6. **More practice on every miss:** for each topic the student got wrong, recommend and offer a short set of new practice questions (2–3 per topic) in the same format, built fresh from the materials with different numbers and framings. Build and grade them the same way (key first, strict grading).
-7. **Explain it back:** give a messy scenario that mixes the missed topics; the student explains; keep asking follow-ups until the explanation is complete and correct.
-8. **Space the retest:** suggest re-testing missed and untested topics in 2–3 days rather than right away. A new practice exam should rotate in the slot alternatives from the report.
-9. **Calibrate:** if an unused real past exam exists, recommend taking it as a mock before trusting practice scores.
-10. End every test with a 30-second check: does each bubbled answer match the last line of work?
+   Say plainly that the score covers only what this exam tested, not the whole course.
+4. **End with one question,** naming the first missed question by number: "Want to go through your mistakes one by one? We'll start with Question [n]."
+
+Then stop and wait for the student's answer.
+
+### Part 2: one mistake at a time
+
+Only after the student says yes, go through the missed questions in order, **one per message**:
+
+1. **Explain the mistake:** show the correct solution, point to the exact step where their work went wrong, and name the error type (concept, method, setup, arithmetic, misread, or copying the wrong answer onto the sheet).
+2. **Answer follow-ups:** invite questions about it, and answer them until the student is ready to move on.
+3. **Practice on that mistake:** give 2–3 new practice questions on the same topic, in the same format, built fresh from the materials with different numbers and framings (key first, verified, graded strictly). Grade their answers before moving on.
+4. **Move to the next miss** only when the student is ready: "Ready for Question [n]?"
+
+After the last miss:
+- **Explain it back:** give a messy scenario that mixes the missed topics; the student explains; keep asking follow-ups until the explanation is complete and correct.
+- **Revise next:** give one short, ordered list combining their misses and the untested material from Part 1.
+- **Space the retest:** suggest re-testing missed and untested topics in 2–3 days rather than right away. A new practice exam should rotate in the question versions from the "didn't test" list.
+- **Calibrate:** if an unused real past exam exists, recommend taking it as a mock before trusting practice scores.
+- **Bubble check:** remind them to end every test with a 30-second check that each answer matches the last line of their work.

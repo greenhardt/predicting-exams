@@ -40,7 +40,8 @@ Claude reads the file first, so you can see what you're installing. In the Claud
 2. **Answer its questions.** It won't build anything until you do. It asks about your course, the exam, and how consistent the real exam's format is, and tells you which files to upload. Type "defaults" for any you're unsure about.
 3. **Upload your materials.** Real past exams help most, then professor practice exams, then slides and notes. Label which files are real past exams.
 4. **Take the exam.** You get `exam.pdf` (or the exam on-screen). The answer key stays hidden.
-5. **Send your answers.** It asks for them when you finish. It grades you, explains each mistake, tells you what the exam didn't test, and offers extra practice questions on everything you got wrong.
+5. **Send your answers.** It asks for them when you finish. First you get one results message: your score on every question, your final score, and a clear list of what the exam didn't test.
+6. **Go through your mistakes one by one.** It starts with the first question you missed, explains the mistake, answers your follow-up questions, and gives you practice questions on that topic before moving to the next one.
 
 Already have your files ready? You can upload them with your first message, and it will skip straight to the questions it still needs.
 
