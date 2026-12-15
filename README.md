@@ -15,24 +15,31 @@ Use this skill when you have past exams, practice tests or slides for a class an
 
 ## Install
 
-### Easiest: paste this into Claude
+### Claude.ai or the Claude app (most reliable)
 
-Copy this prompt into a new Claude chat (Claude.ai, the Claude app, or Claude Code):
+1. Download [predicting-exams.zip](https://github.com/greenhardt/predicting-exams/raw/main/predicting-exams.zip).
+2. Go to **Settings > Capabilities > Skills** and upload the zip.
+
+This installs the whole skill, including the PDF script, and doesn't depend on Claude reaching GitHub.
+
+### Or paste this into Claude
+
+Copy this prompt into a new chat (Claude.ai, the Claude app, or Claude Code). It links straight to the plain-text files, which Claude can read more reliably than the GitHub page:
 
 ```
-Install the "predicting-exams" skill for me from
-https://github.com/greenhardt/predicting-exams
-Read predicting-exams/SKILL.md there, show me what it does, and save it
-as one of my skills exactly as written. In Claude Code, put the folder in
-~/.claude/skills/predicting-exams/.
+Install the "predicting-exams" skill for me. Read these files first and
+show me what the skill does:
+https://raw.githubusercontent.com/greenhardt/predicting-exams/main/predicting-exams/SKILL.md
+https://raw.githubusercontent.com/greenhardt/predicting-exams/main/predicting-exams/scripts/build_pdf.py
+Then save it as one of my skills exactly as written. In Claude Code, put
+the whole predicting-exams folder in ~/.claude/skills/predicting-exams/.
 ```
 
-Claude reads the file first, so you can see what you're installing. In the Claude app you may need to press **Save** on the skill card it shows you.
+In the Claude app you may need to press **Save** on the skill card it shows you. If Claude says it can't open the links (GitHub sometimes limits how often they can be read), use the zip above instead.
 
-### Manual install
+### Claude Code by hand
 
-- **Claude.ai / Claude app:** download [predicting-exams.zip](https://github.com/greenhardt/predicting-exams/raw/main/predicting-exams.zip), then go to **Settings > Capabilities > Skills** and upload it.
-- **Claude Code:** copy the `predicting-exams` folder into `~/.claude/skills/`.
+Copy the `predicting-exams` folder into `~/.claude/skills/`.
 
 ## How to use it
 
