@@ -36,11 +36,11 @@ from reportlab.platypus import (  # noqa: E402
     Image,
     KeepTogether,
     PageBreak,
-    Table,
-    TableStyle,
     Paragraph,
     SimpleDocTemplate,
     Spacer,
+    Table,
+    TableStyle,
 )
 
 # DejaVu ships with matplotlib and covers math symbols such as ∑ √ ∞ ∫ ≤.
@@ -56,11 +56,39 @@ SUB = ParagraphStyle("sub", parent=BODY, alignment=TA_CENTER)
 QHEAD = ParagraphStyle("qhead", parent=BODY, fontName="DejaVu-Bold")
 CHOICE = ParagraphStyle("choice", parent=BODY, leftIndent=18)
 
-MAX_W = 6.5 * inch
+MAX_W = 6.5 * inch  # printable width on letter paper with 1-inch margins
+MATH_DPI = 200
+
+# Answer-key lines shown under each question, in order: (JSON field, label, style).
+# "solution_math" is drawn as an image right after "solution".
+KEY_FIELDS = [
+    ("solution", "Solution", BODY),
+    ("mark_scheme", "Points", SMALL),
+    ("source", "Source", SMALL),
+    ("twist", "Twist", SMALL),
+]
 
 
 def esc(text):
-    return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")).replace("\n", "<br/>")
+    """Escape text for a reportlab Paragraph and keep line breaks."""
+    return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br/>")
+
+
+def is_math(value):
+    """True for a string wrapped in $...$."""
+    s = str(value).strip()
+    return len(s) > 1 and s.startswith("$") and s.endswith("$")
+
+
+def fit(img, width, height, max_h=None):
+    """Scale an image to fit MAX_W and max_h, left-aligned.
+
+    With max_h the image is scaled to fill the box; without it, it only shrinks.
+    """
+    r = min(MAX_W / width, max_h / height) if max_h else min(MAX_W / width, 1)
+    img.drawWidth, img.drawHeight = width * r, height * r
+    img.hAlign = "LEFT"
+    return img
 
 
 def math_image(expr, fontsize=13):
@@ -71,31 +99,18 @@ def math_image(expr, fontsize=13):
     fig = plt.figure(figsize=(0.01, 0.01))
     fig.text(0, 0, expr, fontsize=fontsize)
     buf = io.BytesIO()
-    fig.savefig(buf, dpi=200, format="png", bbox_inches="tight", pad_inches=0.04, transparent=True)
+    fig.savefig(buf, dpi=MATH_DPI, format="png", bbox_inches="tight", pad_inches=0.04, transparent=True)
     plt.close(fig)
     buf.seek(0)
     img = Image(buf)
-    scale = 72 / 200
-    img.drawWidth, img.drawHeight = img.imageWidth * scale, img.imageHeight * scale
-    if img.drawWidth > MAX_W:
-        r = MAX_W / img.drawWidth
-        img.drawWidth, img.drawHeight = MAX_W, img.drawHeight * r
-    img.hAlign = "LEFT"
-    return img
+    scale = 72 / MATH_DPI  # pixels to points
+    return fit(img, img.imageWidth * scale, img.imageHeight * scale)
 
 
 def file_image(path, max_h=3.2 * inch):
+    """Load a graph or picture, scaled to fit the page width and max_h."""
     img = Image(path)
-    w, h = img.imageWidth, img.imageHeight
-    r = min(MAX_W / w, max_h / h)
-    img.drawWidth, img.drawHeight = w * r, h * r
-    img.hAlign = "LEFT"
-    return img
-
-
-def is_math(s):
-    s = str(s).strip()
-    return len(s) > 1 and s.startswith("$") and s.endswith("$")
+    return fit(img, img.imageWidth, img.imageHeight, max_h)
 
 
 def labeled(letter_, flowable):
@@ -108,67 +123,70 @@ def labeled(letter_, flowable):
     return t
 
 
+def choice_block(letter_, choice, base):
+    """One answer choice: math, an image, or plain text."""
+    if is_math(choice):
+        return labeled(letter_, math_image(choice, 15))
+    if isinstance(choice, dict) and choice.get("image"):
+        return labeled(letter_, file_image(os.path.join(base, choice["image"]), max_h=1.8 * inch))
+    return Paragraph(f"({letter_}) {esc(choice)}", CHOICE)
+
+
+def key_lines(q):
+    """The answer, solution, mark scheme, source and twist for the key."""
+    parts = [Spacer(1, 4), Paragraph(f"<b>Answer:</b> {esc(q.get('answer', ''))}", BODY)]
+    for field, label, style in KEY_FIELDS:
+        if q.get(field):
+            parts.append(Paragraph(f"<b>{label}:</b> {esc(q[field])}", style))
+        if field == "solution" and q.get("solution_math"):
+            parts.append(math_image(q["solution_math"], 14))
+    return parts
+
+
 def question_block(q, base, with_key):
-    parts = []
+    """One question, kept on a single page: header, text, math, image, choices, then key or blank space."""
     pts = q.get("points")
     head = f"{q.get('number', '')}."
     if pts is not None:
         head += f"  ({pts} point{'s' if pts != 1 else ''})"
-    parts.append(Paragraph(head, QHEAD))
+    parts = [Paragraph(head, QHEAD)]
     if q.get("text"):
         parts.append(Paragraph(esc(q["text"]), BODY))
     if q.get("math"):
         parts += [Spacer(1, 4), math_image(q["math"], 17), Spacer(1, 4)]
     if q.get("image"):
         parts += [Spacer(1, 4), file_image(os.path.join(base, q["image"]))]
-    for i, c in enumerate(q.get("choices", [])):
-        letter_ = chr(ord("A") + i)
-        if is_math(c):
-            parts.append(labeled(letter_, math_image(c, 15)))
-        elif isinstance(c, dict) and c.get("image"):
-            parts.append(labeled(letter_, file_image(os.path.join(base, c["image"]), max_h=1.8 * inch)))
-        else:
-            parts.append(Paragraph(f"({letter_}) {esc(c)}", CHOICE))
+    parts += [choice_block(chr(ord("A") + i), c, base) for i, c in enumerate(q.get("choices", []))]
     if with_key:
-        parts.append(Spacer(1, 4))
-        parts.append(Paragraph(f"<b>Answer:</b> {esc(q.get('answer', ''))}", BODY))
-        if q.get("solution"):
-            parts.append(Paragraph(f"<b>Solution:</b> {esc(q['solution'])}", BODY))
-        if q.get("solution_math"):
-            parts.append(math_image(q["solution_math"], 14))
-        if q.get("mark_scheme"):
-            parts.append(Paragraph(f"<b>Points:</b> {esc(q['mark_scheme'])}", SMALL))
-        if q.get("source"):
-            parts.append(Paragraph(f"<b>Source:</b> {esc(q['source'])}", SMALL))
-        if q.get("twist"):
-            parts.append(Paragraph(f"<b>Twist:</b> {esc(q['twist'])}", SMALL))
+        parts += key_lines(q)
     else:
-        for _ in range(int(q.get("space_lines", 0))):
-            parts.append(Spacer(1, 16))
+        parts += [Spacer(1, 16) for _ in range(int(q.get("space_lines", 0)))]
     parts.append(Spacer(1, 14))
     return KeepTogether(parts)
 
 
 def build(data, base, out_path, with_key):
+    """Write one PDF: the exam (with_key=False) or the answer key (with_key=True)."""
+    questions = data["questions"]
+    title = data.get("title", "Practice exam")
     doc = SimpleDocTemplate(out_path, pagesize=letter, leftMargin=inch, rightMargin=inch,
                             topMargin=0.8 * inch, bottomMargin=0.8 * inch,
-                            title=data.get("title", "Practice exam") + (" - answer key" if with_key else ""))
-    story = [Paragraph(esc(data.get("title", "Practice exam")) + (" - Answer key" if with_key else ""), TITLE)]
+                            title=title + (" - answer key" if with_key else ""))
+    story = [Paragraph(esc(title) + (" - Answer key" if with_key else ""), TITLE)]
     if data.get("course"):
         story.append(Paragraph(esc(data["course"]), SUB))
-    total = sum(q.get("points", 0) or 0 for q in data["questions"])
-    meta = f"{len(data['questions'])} questions, {total} points"
+    total = sum(q.get("points") or 0 for q in questions)
+    meta = f"{len(questions)} questions, {total} points"
     if data.get("time_minutes"):
         meta += f", {data['time_minutes']} minutes"
     story += [Paragraph(meta, SUB), Spacer(1, 12)]
     if not with_key:
-        for line in data.get("instructions", []):
-            story.append(Paragraph("• " + esc(line), BODY))
+        story += [Paragraph("• " + esc(line), BODY) for line in data.get("instructions", [])]
         story.append(Spacer(1, 6))
         if data.get("name_line", True):
             story.append(Paragraph("Name: ______________________________", BODY))
         story.append(Spacer(1, 14))
-    for q in data["questions"]:
+    for q in questions:
         story.append(question_block(q, base, with_key))
         if q.get("page_break_after"):
             story.append(PageBreak())
@@ -184,9 +202,10 @@ def main():
     os.makedirs(out, exist_ok=True)
     with open(src, encoding="utf-8") as f:
         data = json.load(f)
-    build(data, base, os.path.join(out, "exam.pdf"), with_key=False)
-    build(data, base, os.path.join(out, "key.pdf"), with_key=True)
-    print(f"Wrote {os.path.join(out, 'exam.pdf')} and {os.path.join(out, 'key.pdf')}")
+    exam_pdf, key_pdf = os.path.join(out, "exam.pdf"), os.path.join(out, "key.pdf")
+    build(data, base, exam_pdf, with_key=False)
+    build(data, base, key_pdf, with_key=True)
+    print(f"Wrote {exam_pdf} and {key_pdf}")
 
 
 if __name__ == "__main__":
