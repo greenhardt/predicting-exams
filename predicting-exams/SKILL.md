@@ -49,6 +49,7 @@ Ask these in one message, then wait for the answers. Offer a sensible default fo
 5. **What the professor said:** any hints about the exam (topics, formats, length, "know this study").
 6. **How problems must be solved:** required methods or notation (for example, "use the Σ form," "show the limit"). Match these exactly.
 7. **Delivery:** PDF or on-screen; take it in chat one question at a time, or all at once; timed?
+8. **Everything else you know about the class:** ask the student to tell you everything they can, in any order: what the professor stresses, what past students say, what felt hard, what the last exam was like, anything at all. Suggest they **use Claude's voice feature and just brain-dump** for a minute or two; it's faster than typing and catches details they'd skip. Treat what they say as evidence for the profile (step 3), below real exams and materials.
 
 If no real past exam is available, say so: predictions are weaker. Suggest searching for old exams from the same course (course site, student groups, department archives) and, as a last resort, exams from other schools using the same textbook.
 

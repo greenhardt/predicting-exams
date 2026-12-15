@@ -6,12 +6,12 @@ Use this skill when you have past exams, practice tests or slides for a class an
 
 ## What it does
 
-1. **Asks about your exam first:** the course, the exam, your materials, and how consistent the real exam's format is.
+1. **Asks about your exam first:** the course, the exam, your materials, how consistent the real exam's format is, and anything else you know about the class.
 2. **Studies your materials:** it ranks your evidence (real past exams first), writes a short profile of how your professor tests, and maps every topic.
 3. **Builds the exam:** it keeps the real format when the format is consistent, writes the answer key first, checks any math in code, and draws graphs as images.
 4. **You take it.** The key stays hidden until you submit.
-5. **Grades it strictly,** by topic and format, and names the type of each mistake.
-6. **Tells you what it didn't test:** other versions of each question slot, material left off, and edge cases. Then it gives you one ordered revision list.
+5. **Grades it strictly** and tells you what it didn't test: other versions of each question slot, material left off, and edge cases.
+6. **Goes through your mistakes one by one,** with practice questions on each, then gives you one ordered revision list.
 
 ## Install
 
@@ -37,7 +37,7 @@ Claude reads the file first, so you can see what you're installing. In the Claud
 ## How to use it
 
 1. **Start the skill first.** In a new chat, type `/predicting-exams`, or just say *"Use the predicting-exams skill to make me a practice exam for my calculus final."*
-2. **Answer its questions.** It won't build anything until you do. It asks about your course, the exam, and how consistent the real exam's format is, and tells you which files to upload. Type "defaults" for any you're unsure about.
+2. **Answer its questions.** It won't build anything until you do. It asks about your course, the exam, and how consistent the real exam's format is, and tells you which files to upload. Type "defaults" for any you're unsure about. For the last question, use Claude's voice feature and just brain-dump everything you know about the class.
 3. **Upload your materials.** Real past exams help most, then professor practice exams, then slides and notes. Label which files are real past exams.
 4. **Take the exam.** You get `exam.pdf` (or the exam on-screen). The answer key stays hidden.
 5. **Send your answers.** It asks for them when you finish. First you get one results message: your score on every question, your final score, and a clear list of what the exam didn't test.
