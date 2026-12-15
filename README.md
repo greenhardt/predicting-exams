@@ -56,6 +56,7 @@ predicting-exams/              the skill (this folder is what you install)
 examples/sample-calc-final/    a finished sample for a made-up calculus class:
                                exam.pdf, key.pdf, post-practice-exam-report.md
 predicting-exams.zip           the skill folder, zipped for upload
+docs/figures/                  charts from the research write-up (not part of the skill)
 ```
 
 See [examples/sample-calc-final](examples/sample-calc-final) for what you get: a [practice exam](examples/sample-calc-final/exam.pdf), its [answer key](examples/sample-calc-final/key.pdf), and the [report](examples/sample-calc-final/post-practice-exam-report.md) you get after taking it.
