@@ -22,6 +22,8 @@ Your score covers only what was on this exam, not the whole course. These were l
 **Edge cases to know**
 - [case left off this exam]
 
+*(3–5 bullets per category at most.)* Want the full list? Just ask.
+
 ---
 
 Want to go through your mistakes one by one? We'll start with **Question [n]**.

@@ -169,6 +169,8 @@ When the answers arrive, send **one** message with exactly these parts, in this 
    - **Material not on this exam:** listed by how likely it is to appear, with the slide or past-exam source.
    - **Edge cases to know:** the ones left off this exam (for example, "radius of convergence can be 0 or ∞").
 
+   **Keep it short:** at most 3–5 bullets per category, most likely first. If more items exist, end the section with "Want the full list? Just ask." and give it only when asked.
+
    Say plainly that the score covers only what this exam tested, not the whole course.
 4. **End with one question,** naming the first missed question by number: "Want to go through your mistakes one by one? We'll start with Question [n]."
 
