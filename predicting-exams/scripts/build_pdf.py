@@ -59,6 +59,14 @@ CHOICE = ParagraphStyle("choice", parent=BODY, leftIndent=18)
 MAX_W = 6.5 * inch  # printable width on letter paper with 1-inch margins
 MATH_DPI = 200
 
+# Layout for a choice letter beside its math or image (see labeled()).
+CHOICE_ROW = TableStyle([
+    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ("LEFTPADDING", (0, 0), (0, 0), 18),
+    ("TOPPADDING", (0, 0), (-1, -1), 1),
+    ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+])
+
 # Answer-key lines shown under each question, in order: (JSON field, label, style).
 # "solution_math" is drawn as an image right after "solution".
 KEY_FIELDS = [
@@ -116,10 +124,7 @@ def file_image(path, max_h=3.2 * inch):
 def labeled(letter_, flowable):
     """Put a choice letter and its math or image side by side."""
     t = Table([[Paragraph(f"({letter_})", BODY), flowable]], colWidths=[0.8 * inch, None], hAlign="LEFT")
-    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                           ("LEFTPADDING", (0, 0), (0, 0), 18),
-                           ("TOPPADDING", (0, 0), (-1, -1), 1),
-                           ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
+    t.setStyle(CHOICE_ROW)
     return t
 
 
